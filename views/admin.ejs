@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <style>body{font-family:Arial, sans-serif;max-width:900px;margin:40px auto} .card{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, <%= user.name %> (admin)</p>
+    <p><a href="/logout">Logout</a></p>
+    <h3>Registered Users</h3>
+    <% if (users && users.length) { %>
+      <ul>
+        <% users.forEach(u => { %>
+          <li><%= u.name %> — <%= u.email %> — <%= u.role %></li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p>No users found.</p>
+    <% } %>
+  </div>
+</body>
+</html>
